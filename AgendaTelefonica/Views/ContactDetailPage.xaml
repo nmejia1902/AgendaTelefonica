@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgendaTelefonica.Views.ContactDetailPage"
+             Title="{Binding Title}">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="15">
+                <Label Text="Nombre:" />
+                <Entry Text="{Binding Nombre}" 
+                       Placeholder="Ingrese el nombre" />
+
+                <Label Text="Teléfono:" />
+                <Entry Text="{Binding Telefono}" 
+                       Placeholder="Ingrese el teléfono"
+                       Keyboard="Telephone" />
+
+                <Label Text="Correo:" />
+                <Entry Text="{Binding Correo}" 
+                       Placeholder="Ingrese el correo"
+                       Keyboard="Email" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Grid.Column="0" 
+                            Text="Guardar" 
+                            Command="{Binding GuardarCommand}"
+                            BackgroundColor="#007BFF"
+                            TextColor="White" />
+
+                    <Button Grid.Column="1" 
+                            Text="Cancelar" 
+                            Command="{Binding CancelarCommand}"
+                            BackgroundColor="#6C757D"
+                            TextColor="White" />
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

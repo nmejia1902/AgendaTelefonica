@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:AgendaTelefonica.Views"
+       x:Class="AgendaTelefonica.AppShell"
+       Title="AgendaTelefonica"
+       FlyoutBehavior="Disabled">
+
+    <ShellContent Title="Contactos"
+                  ContentTemplate="{DataTemplate views:MainPage}"
+                  Route="MainPage" />
+
+    <ShellContent Title="Detalle Contacto"
+                  ContentTemplate="{DataTemplate views:ContactDetailPage}"
+                  Route="ContactDetailPage" />
+</Shell>
