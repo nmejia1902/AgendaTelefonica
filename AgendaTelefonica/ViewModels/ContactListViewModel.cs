@@ -29,6 +29,7 @@ public class ContactListViewModel : BaseViewModel
     }
 
     public ICommand AgregarCommand { get; }
+    public ICommand EditarCommand { get; }
     public ICommand EliminarCommand { get; }
     public ICommand CargarContactosCommand { get; }
 
@@ -36,6 +37,7 @@ public class ContactListViewModel : BaseViewModel
     {
         _contactService = contactService;
         AgregarCommand = new Command(AgregarContacto);
+        EditarCommand = new Command<Contacto>(EditarContacto);
         EliminarCommand = new Command<Contacto>(EliminarContacto);
         CargarContactosCommand = new Command(CargarContactos);
 
@@ -60,6 +62,8 @@ public class ContactListViewModel : BaseViewModel
 
     private async void EditarContacto(Contacto contacto)
     {
+        if (contacto == null) return;
+
         var navigationParameter = new Dictionary<string, object>
         {
             { "Contacto", contacto }
@@ -70,6 +74,8 @@ public class ContactListViewModel : BaseViewModel
 
     private async void EliminarContacto(Contacto contacto)
     {
+        if (contacto == null) return;
+
         bool confirmar = await Application.Current.MainPage.DisplayAlert(
             "Eliminar contacto",
             $"¿Estás seguro de eliminar a {contacto.Nombre}?",

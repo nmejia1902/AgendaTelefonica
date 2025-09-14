@@ -7,26 +7,30 @@
     <ContentPage.Content>
         <ScrollView>
             <VerticalStackLayout Padding="20" Spacing="15">
-                <Label Text="Nombre:" />
+                <Label Text="Nombre:" FontAttributes="Bold" />
                 <Entry Text="{Binding Nombre}" 
-                       Placeholder="Ingrese el nombre" />
+                       Placeholder="Ingrese el nombre completo"
+                       ClearButtonVisibility="WhileEditing" />
 
-                <Label Text="Teléfono:" />
+                <Label Text="Teléfono:" FontAttributes="Bold" />
                 <Entry Text="{Binding Telefono}" 
-                       Placeholder="Ingrese el teléfono"
-                       Keyboard="Telephone" />
+                       Placeholder="Ingrese el número de teléfono"
+                       Keyboard="Telephone"
+                       ClearButtonVisibility="WhileEditing" />
 
-                <Label Text="Correo:" />
+                <Label Text="Correo electrónico (opcional):" FontAttributes="Bold" />
                 <Entry Text="{Binding Correo}" 
-                       Placeholder="Ingrese el correo"
-                       Keyboard="Email" />
+                       Placeholder="ejemplo@correo.com"
+                       Keyboard="Email"
+                       ClearButtonVisibility="WhileEditing" />
 
-                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,20,0,0">
                     <Button Grid.Column="0" 
                             Text="Guardar" 
                             Command="{Binding GuardarCommand}"
                             BackgroundColor="#007BFF"
-                            TextColor="White" />
+                            TextColor="White"
+                            FontAttributes="Bold" />
 
                     <Button Grid.Column="1" 
                             Text="Cancelar" 
@@ -34,6 +38,13 @@
                             BackgroundColor="#6C757D"
                             TextColor="White" />
                 </Grid>
+
+                <!-- Mostrar ID cuando se está editando -->
+                <Label Text="{Binding Id, StringFormat='ID: {0}'}" 
+                       IsVisible="{Binding Id, Converter={StaticResource NotZeroConverter}}"
+                       FontSize="12"
+                       TextColor="Gray"
+                       HorizontalOptions="Center" />
             </VerticalStackLayout>
         </ScrollView>
     </ContentPage.Content>

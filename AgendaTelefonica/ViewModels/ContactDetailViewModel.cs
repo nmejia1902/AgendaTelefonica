@@ -5,7 +5,7 @@ using System.Windows.Input;
 
 namespace AgendaTelefonica.ViewModels;
 
-public class ContactDetailViewModel : BaseViewModel
+public class ContactDetailViewModel : BaseViewModel, IQueryAttributable
 {
     private readonly ContactService _contactService;
     private Contacto _contacto;
@@ -13,6 +13,7 @@ public class ContactDetailViewModel : BaseViewModel
     private string _telefono;
     private string _correo;
     private int _id;
+    private string _title;
 
     [Required(ErrorMessage = "El nombre es obligatorio")]
     public string Nombre
@@ -42,6 +43,12 @@ public class ContactDetailViewModel : BaseViewModel
         set => SetProperty(ref _id, value);
     }
 
+    public string Title
+    {
+        get => _title;
+        set => SetProperty(ref _title, value);
+    }
+
     public ICommand GuardarCommand { get; }
     public ICommand CancelarCommand { get; }
 
@@ -51,21 +58,37 @@ public class ContactDetailViewModel : BaseViewModel
         GuardarCommand = new Command(GuardarContacto);
         CancelarCommand = new Command(Cancelar);
 
+        // Inicializar con valores por defecto
         _contacto = new Contacto();
+        Title = "Nuevo Contacto";
     }
 
+    // IQueryAttributable implementation
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
-        if (query != null && query.ContainsKey("Contacto"))
+        if (query != null && query.TryGetValue("Contacto", out var contactoObj))
         {
-            _contacto = query["Contacto"] as Contacto;
+            _contacto = contactoObj as Contacto;
             if (_contacto != null)
             {
                 Id = _contacto.Id;
                 Nombre = _contacto.Nombre;
                 Telefono = _contacto.Telefono;
-                Correo = _contacto.Correo;
+                Correo = _contacto.Correo ?? string.Empty;
+                Title = "Editar Contacto";
+
+                Console.WriteLine($"Editando contacto: {_contacto.Nombre}, ID: {_contacto.Id}");
             }
+        }
+        else
+        {
+            // Modo creación de nuevo contacto
+            _contacto = new Contacto();
+            Id = 0;
+            Nombre = string.Empty;
+            Telefono = string.Empty;
+            Correo = string.Empty;
+            Title = "Nuevo Contacto";
         }
     }
 
@@ -84,14 +107,23 @@ public class ContactDetailViewModel : BaseViewModel
             return;
         }
 
+        // Actualizar el objeto contacto
         _contacto.Nombre = Nombre;
         _contacto.Telefono = Telefono;
         _contacto.Correo = Correo;
 
         if (_contacto.Id == 0)
+        {
+            // Nuevo contacto
             await _contactService.AddContacto(_contacto);
+            await Application.Current.MainPage.DisplayAlert("Éxito", "Contacto creado correctamente", "OK");
+        }
         else
+        {
+            // Contacto existente
             await _contactService.UpdateContacto(_contacto);
+            await Application.Current.MainPage.DisplayAlert("Éxito", "Contacto actualizado correctamente", "OK");
+        }
 
         await Shell.Current.GoToAsync("..");
     }
